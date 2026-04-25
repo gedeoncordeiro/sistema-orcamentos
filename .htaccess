@@ -1,0 +1,20 @@
+Options -Indexes
+Options +FollowSymLinks
+
+# Prevenir acesso direto a arquivos sensíveis
+<FilesMatch "\.(sql|log|ini|conf)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Redirecionar para HTTPS em produção
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Configurar timezone
+php_value date.timezone "America/Sao_Paulo"
+
+# Aumentar limite de upload para logo
+php_value upload_max_filesize 5M
+php_value post_max_size 5M
